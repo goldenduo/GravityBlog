@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: GravityBlog
+  datasource:
+    url: jdbc:h2:tcp://localhost:9092/blogdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    # A base64 encoded 256-bit safe secret key for demonstration
+    secret: "ZTg1MTljNWRlNTMzZjYwOTEwMmZkYTU5ZjMzY2FkYWUxZTQxMTcyNGY5YTNkOTU5ODM3ODRiZWZhNjc4NzkyMQ=="
+    expiration: 86400000 # 24 hours
